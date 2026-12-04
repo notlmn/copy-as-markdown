@@ -56,7 +56,7 @@ function getSelectionAsHTML() {
 	const selection = document.getSelection();
 	let containerTagName = '';
 
-	if (selection.rangeCount === 0) {
+	if (selection.rangeCount === 0 || selection.isCollapsed) {
 		return '';
 	}
 
@@ -121,7 +121,9 @@ browser.runtime.onMessage.addListener(async message => {
 	}
 
 	try {
-		const markdownContent = turndownService.turndown(htmlContent);
+		const markdownContent = message.actionType === 'selection' && htmlContent === '' ?
+			`[${document.title}](${location.href})` :
+			turndownService.turndown(htmlContent);
 		await navigator.clipboard.writeText(markdownContent);
 	} catch (error) {
 		console.error(error);
