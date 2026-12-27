@@ -1,6 +1,7 @@
 import TurndownService from 'turndown';
 import {gfm} from 'turndown-plugin-gfm';
 import {MathMLToLaTeX} from 'mathml-to-latex';
+import strong from './strong.mjs';
 
 // Chrome does not support the browser namespace yet.
 if (typeof browser === 'undefined') {
@@ -17,6 +18,7 @@ const turndownService = new TurndownService({
 turndownService.keep(['kbd', 'sup', 'sub']); // HTML content to retain in Markdown
 turndownService.remove(['script']);
 turndownService.use(gfm);
+turndownService.addRule('strong', strong);
 
 // Workaround to fix #7 until https://github.com/domchristie/turndown/issues/291 gets fixed
 turndownService.addRule('listItem', {
